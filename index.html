@@ -10,13 +10,29 @@
     <link rel="apple-touch-icon" href="/rfg-studio/apple-touch-icon.png" />
     <meta name="theme-color" content="#005c9c" />
 
-    <!-- Self-hosted fonts: preload the files used above the fold so the first
-         paint already has Newsreader (display headlines) and Instrument Sans
-         (UI nav) ready. Noto Serif SC is loaded on demand when CJK characters
-         appear (driven by the user's language choice). -->
+    <link rel="preload" href="/rfg-studio/fonts/InstrumentSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (() => {
+        const supported = ["zh", "en", "es", "it"];
+        const requested = new URLSearchParams(location.search).get("lang");
+        let saved;
+        try { saved = localStorage.getItem("rfg_lang"); } catch {}
+        const preferred = (navigator.languages?.[0] || navigator.language || "").toLowerCase().split(/[-_]/)[0];
+        const language = [requested, saved, preferred].find((id) => supported.includes(id)) || "en";
+        document.documentElement.lang = language === "zh" ? "zh-CN" : language;
+        if (language === "zh") {
+          const preload = document.createElement("link");
+          preload.rel = "preload";
+          preload.as = "font";
+          preload.type = "font/woff2";
+          preload.crossOrigin = "anonymous";
+          preload.href = "/rfg-studio/fonts/NotoSerifSC-core.woff2";
+          document.head.append(preload);
+        }
+      })();
+    </script>
     <link rel="preload" href="/rfg-studio/fonts/Newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/rfg-studio/fonts/Newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/rfg-studio/fonts/InstrumentSans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RFG Studio" />
@@ -74,8 +90,8 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/rfg-studio/assets/index-CWjJITy-.js"></script>
-    <link rel="stylesheet" crossorigin href="/rfg-studio/assets/index-BPpRUntr.css">
+    <script type="module" crossorigin src="/rfg-studio/assets/index-BUGnOQQQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/rfg-studio/assets/index-Bns1ElsM.css">
   </head>
   <body>
     <div id="root">
